@@ -3,6 +3,8 @@ using UnityEngine.SceneManagement;
 
 public class MainMenu : MonoBehaviour
 {
+    [SerializeField] private SettingsManager settingsManager; // Add this line
+
     // Play button - loads your game scene
     public void PlayGame()
     {
@@ -12,12 +14,14 @@ public class MainMenu : MonoBehaviour
         SceneManager.LoadScene("SampleScene"); // Change to your gameplay scene name
     }
 
-    // Options button - opens settings (you can add this later)
+    // Options button - opens settings
     public void OpenOptions()
     {
-        // For now, just show a message or ignore
-        Debug.Log("Options coming soon!");
-        // Later: optionsPanel.SetActive(true);
+        // Open settings panel
+        if (settingsManager != null)
+            settingsManager.OpenSettings();
+        else
+            Debug.LogWarning("SettingsManager not assigned in MainMenu!");
     }
 
     // Quit button - exits the game
@@ -26,7 +30,7 @@ public class MainMenu : MonoBehaviour
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
 #else
-            Application.Quit();
+        Application.Quit();
 #endif
     }
 }

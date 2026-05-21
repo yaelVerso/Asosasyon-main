@@ -2147,11 +2147,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5336397651258712534, guid: 359af44d6ee247540b06614439090bcc, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -9.175
+      value: -8.718
       objectReference: {fileID: 0}
     - target: {fileID: 5336397651258712534, guid: 359af44d6ee247540b06614439090bcc, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.499
+      value: -3.558
       objectReference: {fileID: 0}
     - target: {fileID: 5336397651258712534, guid: 359af44d6ee247540b06614439090bcc, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2444,7 +2444,7 @@ PrefabInstance:
     - target: {fileID: 4094690093598427814, guid: 4e1aa7978fc81c647b8862d53e272c0f, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 8376556394290791093}
+      objectReference: {fileID: 0}
     - target: {fileID: 4094690093598427814, guid: 4e1aa7978fc81c647b8862d53e272c0f, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: Respawn
@@ -2456,35 +2456,8 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 5305036478338454964, guid: 4e1aa7978fc81c647b8862d53e272c0f, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 8376556394290791093}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4e1aa7978fc81c647b8862d53e272c0f, type: 3}
---- !u!1 &8376556394290791091 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5305036478338454964, guid: 4e1aa7978fc81c647b8862d53e272c0f, type: 3}
-  m_PrefabInstance: {fileID: 8376556394290791090}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &8376556394290791092 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1759675725342303660, guid: 4e1aa7978fc81c647b8862d53e272c0f, type: 3}
-  m_PrefabInstance: {fileID: 8376556394290791090}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &8376556394290791093
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8376556394290791091}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 04b2a06c082c97a40b75a0891423876f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UIManager
-  gameOverScreen: {fileID: 8376556394290791092}
-  gameOverSound: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

@@ -4,25 +4,31 @@ using UnityEngine.SceneManagement;
 public class PauseMenu : MonoBehaviour
 {
     [SerializeField] private GameObject pausePanel; // Drag PausePanel here
+    [SerializeField] private SettingsManager settingsManager; // Drag SettingsManager here
     private bool isPaused = false;
     public GameObject pauseButton; // Drag your pause button here
 
     private void Update()
     {
-        // Press Escape or P to pause/unpause
-        if (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.P))
+        // Only handle pause input if not in settings
+        if (settingsManager == null || !settingsManager.IsSettingsOpen)
         {
-            if (isPaused)
-                ResumeGame();
-            else
-                PauseGame();
+            // Press Escape or P to pause/unpause
+            if (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.P))
+            {
+                if (isPaused)
+                    ResumeGame();
+                else
+                    PauseGame();
+            }
         }
     }
 
     public void PauseGame()
     {
         pausePanel.SetActive(true);
-        pauseButton.SetActive(false); // Hide pause button
+        if (pauseButton != null)
+            pauseButton.SetActive(false); // Hide pause button
         Time.timeScale = 0f; // Freeze game
         isPaused = true;
 
@@ -34,7 +40,8 @@ public class PauseMenu : MonoBehaviour
     public void ResumeGame()
     {
         pausePanel.SetActive(false);
-        pauseButton.SetActive(true); // Show pause button again
+        if (pauseButton != null)
+            pauseButton.SetActive(true); // Show pause button again
         Time.timeScale = 1f; // Unfreeze game
         isPaused = false;
 
@@ -43,8 +50,19 @@ public class PauseMenu : MonoBehaviour
         Cursor.visible = false;
     }
 
+    public void OpenSettings()
+    {
+        if (settingsManager != null)
+        {
+            // Optional: Hide pause panel while in settings
+            pausePanel.SetActive(false);
+            settingsManager.OpenSettings();
+        }
+    }
+
     public void MainMenu()
     {
+
         Time.timeScale = 1f; // Unfreeze before loading menu
         SceneManager.LoadScene("MainMenu");
     }
@@ -54,7 +72,7 @@ public class PauseMenu : MonoBehaviour
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
 #else
-            Application.Quit();
+        Application.Quit();
 #endif
     }
 }
